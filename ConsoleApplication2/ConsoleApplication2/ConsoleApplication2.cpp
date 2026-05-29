@@ -8,28 +8,62 @@
 
 using namespace std;
 
-int ShowFile(char num)
+string getFileName(char num)
 {
-    system("CLS");
     string filename = "f";
     filename += num;
     filename += ".txt";
-    
+    return filename;
+}
+
+int ExploreFiles(char num, string filename)
+{
+    system("CLS");
     fstream file(filename, ios::in);
     string data;
-
-    getline(file, data);
+    while (!file.eof()) {
+        getline(file, data);
+    }
     cout << data;
     return 0;
 }
 
-int ExploreFiles()
+
+int AddContent(char num, string filename)
+{
+    system("CLS");
+    fstream file(filename, ios::out);
+    string data;
+    cin >> data;
+    file << data;
+    cout << "Data added!";
+    return 0;
+}
+
+
+int TruncateFiles(char num, string filename)
+{
+    system("CLS");
+
+    return 0;
+}
+
+
+int OverrideFiles(char num, string filename)
+{
+    system("CLS");
+
+    return 0;
+}
+
+
+
+int SubMenu(char mode)
 {
     system("CLS");
 
     cout << "##=====================================##\n";
     cout << "||                FILES\n";
-    cout << "||\n";
     cout << "|| 1. f1\n";
     cout << "|| 2. f2\n";
     cout << "|| 3. f3\n";
@@ -41,33 +75,25 @@ int ExploreFiles()
     cout << "##======##\n";
 
     char key = _getch();
-    ShowFile(key);
+    switch (mode) {
+        case '1':
+            ExploreFiles(key, getFileName(key));
+            break;
+        case '2':
+            AddContent(key, getFileName(key));
+            break;
+        case '3':
+            TruncateFiles(key, getFileName(key));
+            break;
+        case '4':
+            OverrideFiles(key, getFileName(key));
+            break;
+    }
+    
     return 0;
 }
 
 
-int AddContent()
-{
-    system("CLS");
-
-    return 0;
-}
-
-
-int TruncateFiles()
-{
-    system("CLS");
-
-    return 0;
-}
-
-
-int OverrideFiles()
-{
-    system("CLS");
-
-    return 0;
-}
 
 
 int main()
@@ -83,20 +109,7 @@ int main()
     cout << "||                                     ||\n";
     cout << "##=====================================##\n";
 
-    switch (_getch()) {
-        case '1':
-            ExploreFiles();
-            break;
-        case '2':
-            AddContent();
-            break;
-        case '3':
-            TruncateFiles();
-            break;
-        case '4':
-            OverrideFiles();
-            break;
-    }
+    SubMenu(_getch());
     return 0;
 
 
